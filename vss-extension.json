@@ -1,0 +1,44 @@
+{
+  "manifestVersion": 1,
+  "id": "ai-inference-task",
+  "name": "AI Inference Task",
+  "version": "1.5.4",
+  "publisher": "your-publisher-id",
+  "targets": [
+    {
+      "id": "Microsoft.VisualStudio.Services"
+    }
+  ],
+  "description": "Azure DevOps task for Azure OpenAI inference",
+  "categories": ["Azure Pipelines"],
+  "icons": {
+    "default": "images/icon.png"
+  },
+  "files": [
+    {
+      "path": "buildandreleasetask"
+    },
+    {
+      "path": "agentinferencetask"
+    }
+  ],
+  "contributions": [
+    {
+      "id": "AIInference",
+      "type": "ms.vss-distributed-task.task",
+      "targets": ["ms.vss-distributed-task.tasks"],
+      "properties": {
+        "name": "buildandreleasetask"
+      }
+    },
+    {
+      "id": "AIAgentInference",
+      "type": "ms.vss-distributed-task.task",
+      "targets": ["ms.vss-distributed-task.tasks"],
+      "properties": {
+        "name": "agentinferencetask"
+      }
+    }
+  ],
+  "galleryFlags": ["Private"]
+}

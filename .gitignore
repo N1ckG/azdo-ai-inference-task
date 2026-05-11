@@ -1,0 +1,9 @@
+node_modules/
+*.vsix
+*.tgz
+*.log
+.env
+.DS_Store
+
+buildandreleasetask/node_modules/
+agentinferencetask/node_modules/

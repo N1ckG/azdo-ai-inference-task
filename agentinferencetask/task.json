@@ -1,0 +1,140 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Microsoft/azure-pipelines-task-lib/master/tasks.schema.json",
+  "id": "b7e3f1a2-5c84-4d6e-9f01-2a3b4c5d6e7f",
+  "name": "AIAgentInference",
+  "friendlyName": "AI Agent Inference",
+  "description": "Run an agentic tool-calling loop against Azure OpenAI with MCP server tools",
+  "helpMarkDown": "",
+  "category": "Utility",
+  "author": "your-name-or-organization",
+  "version": {
+    "Major": 1,
+    "Minor": 0,
+    "Patch": 6
+  },
+  "instanceNameFormat": "AI Agent Inference: $(model)",
+  "inputs": [
+    {
+      "name": "prompt",
+      "type": "multiLine",
+      "label": "Prompt",
+      "required": false,
+      "helpMarkDown": "Inline prompt text. Either this or `promptFile` must be provided."
+    },
+    {
+      "name": "promptFile",
+      "type": "filePath",
+      "label": "Prompt File",
+      "required": false,
+      "helpMarkDown": "Path to a `.txt` or `.prompt.yml` file."
+    },
+    {
+      "name": "templateVariables",
+      "type": "multiLine",
+      "label": "Template Variables",
+      "required": false,
+      "helpMarkDown": "YAML or JSON string of variables for `.prompt.yml` template substitution."
+    },
+    {
+      "name": "model",
+      "type": "string",
+      "label": "Model",
+      "defaultValue": "gpt-4o",
+      "required": true,
+      "helpMarkDown": "Azure OpenAI deployment name."
+    },
+    {
+      "name": "connectedServiceName",
+      "type": "connectedService:Generic",
+      "label": "Service Connection",
+      "required": false,
+      "helpMarkDown": "Generic service connection with Azure OpenAI endpoint URL and API key."
+    },
+    {
+      "name": "endpoint",
+      "type": "string",
+      "label": "Endpoint",
+      "required": false,
+      "helpMarkDown": "Azure OpenAI endpoint URL (fallback if no service connection)."
+    },
+    {
+      "name": "apiKey",
+      "type": "string",
+      "label": "API Key",
+      "required": false,
+      "helpMarkDown": "Azure OpenAI API key (fallback if no service connection)."
+    },
+    {
+      "name": "systemPrompt",
+      "type": "multiLine",
+      "label": "System Prompt",
+      "defaultValue": "You are a helpful assistant.",
+      "required": false,
+      "helpMarkDown": "System message sent to the model."
+    },
+    {
+      "name": "maxTokens",
+      "type": "string",
+      "label": "Max Tokens",
+      "defaultValue": "4096",
+      "required": false,
+      "helpMarkDown": "Maximum number of tokens in the response."
+    },
+    {
+      "name": "temperature",
+      "type": "string",
+      "label": "Temperature",
+      "required": false,
+      "helpMarkDown": "Sampling temperature (0–1)."
+    },
+    {
+      "name": "topP",
+      "type": "string",
+      "label": "Top P",
+      "required": false,
+      "helpMarkDown": "Nucleus sampling parameter (0–1)."
+    },
+    {
+      "name": "apiVersion",
+      "type": "string",
+      "label": "API Version",
+      "defaultValue": "2024-06-01",
+      "required": false,
+      "helpMarkDown": "Azure OpenAI API version."
+    },
+    {
+      "name": "mcpServers",
+      "type": "multiLine",
+      "label": "MCP Servers",
+      "required": false,
+      "helpMarkDown": "YAML configuration for MCP servers. Supports SSE (url) and stdio (command) transports."
+    },
+{
+      "name": "maxToolRounds",
+      "type": "string",
+      "label": "Max Tool Rounds",
+      "defaultValue": "10",
+      "required": false,
+      "helpMarkDown": "Maximum number of tool-calling loop iterations."
+    }
+  ],
+  "outputVariables": [
+    {
+      "name": "response",
+      "description": "The model's final response text."
+    },
+    {
+      "name": "responseFile",
+      "description": "Path to a file containing the model's final response."
+    },
+    {
+      "name": "toolCallCount",
+      "description": "Total number of tool calls made during the agent loop."
+    }
+  ],
+  "execution": {
+    "Node20_1": {
+      "target": "index.js"
+    }
+  }
+}

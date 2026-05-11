@@ -1,0 +1,14 @@
+{
+  "name": "azdo-ai-inference-task",
+  "version": "1.0.0",
+  "description": "Azure DevOps custom task extension for Azure OpenAI inference",
+  "private": true,
+  "scripts": {
+    "build": "cd buildandreleasetask && npm install && npx tsc && cd ../agentinferencetask && npm install && npx tsc",
+    "package": "npx tfx-cli extension create --manifest-globs vss-extension.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "tfx-cli": "^0.23.0"
+  }
+}

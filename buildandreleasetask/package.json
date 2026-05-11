@@ -1,0 +1,17 @@
+{
+  "name": "ai-inference-buildandreleasetask",
+  "version": "1.0.0",
+  "description": "Azure OpenAI inference task for Azure DevOps",
+  "private": true,
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "azure-pipelines-task-lib": "^5.2.10",
+    "yaml": "^2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}
